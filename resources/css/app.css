@@ -1,0 +1,153 @@
+@import 'tailwindcss';
+
+@import 'tw-animate-css';
+
+@source '../views';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+
+@custom-variant dark (&:is(.dark *));
+
+@import "@fontsource-variable/fraunces";
+@import "@fontsource-variable/dm-sans";
+@import "@fontsource-variable/montserrat";
+
+/* ---------- Design tokens ---------- */
+@theme {
+  /* Polices */
+  --font-nav: "Montserrat Variable", "Montserrat", sans-serif;
+  --font-display: "Fraunces Variable", ui-serif, Georgia, serif;
+  --font-sans: "DM Sans Variable", ui-sans-serif, system-ui, sans-serif;
+
+  /* Couleurs */
+  --color-cream: #fff;
+  --color-sand: #e8e1d3;
+  --color-ink: #1c1a17;
+  --color-muted: #4a463f;
+
+  --color-forest-50: #e9f0eb;
+  --color-forest-500: #2e6b50;
+  --color-forest-600: #67502A;
+  --color-forest-800: #bb9556;
+  --color-forest-900: #fff8e6;
+
+  --color-ochre-100: #f6e6d8;
+  --color-ochre-400: #e9b07c;
+  --color-ochre-500: #c0733a; /* décoratif uniquement (contraste insuffisant pour du texte) */
+  --color-ochre-700: #9a5424; /* pour le texte accentué */
+
+  /* Rayons */
+  --radius-card: 1.25rem;
+  --radius-hero: 1.75rem;
+
+  /* Animations */
+  --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --animate-fade-up: fade-up 0.9s var(--ease-out-soft) both;
+  --animate-slow-zoom: slow-zoom 18s ease-in-out infinite alternate;
+  --animate-float: float 7s ease-in-out infinite;
+
+    @keyframes fade-up {
+        from { opacity: 0; transform: translateY(24px); }
+        to   { opacity: 1; transform: none; }
+    }
+    @keyframes slow-zoom {
+        from { transform: scale(1); }
+        to   { transform: scale(1.08); }
+    }
+    @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50%      { transform: translateY(-10px); }
+    }
+    @keyframes progress {
+        from { transform: scaleX(0); }
+        to   { transform: scaleX(1); }
+    }
+    /* ... */
+    --animate-marquee: marquee 40s linear infinite;
+
+    @keyframes marquee {
+        from { transform: translateX(0); }
+        to   { transform: translateX(-50%); }
+    }
+}
+
+/* ---------- Base ---------- */
+@layer base {
+  html {
+    scroll-behavior: auto; /* Lenis gère le défilement fluide */
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-cream font-sans text-ink antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display font-normal tracking-tight;
+    text-wrap: balance;
+  }
+
+  p { text-wrap: pretty; }
+
+  img, svg, video { @apply block max-w-full; }
+
+  ::selection { @apply bg-ochre-400 text-ink; }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-4 outline-ochre-700;
+  }
+
+  /* Compatibilité Lenis */
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  .lenis.lenis-stopped { overflow: hidden; }
+}
+
+/* ---------- Composants réutilisables ---------- */
+    @utility container-site {
+        @apply mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-16;
+    }
+
+    @utility section-y {
+        @apply py-16 md:py-24;
+    }
+
+    @utility eyebrow {
+        @apply text-sm font-medium uppercase tracking-[0.14em];
+    }
+
+    @utility btn {
+        @apply inline-flex min-h-11 items-center justify-center rounded-full px-6 py-3
+            font-semibold transition duration-300 ease-out hover:-translate-y-0.5;
+    }
+
+    @utility btn-primary {
+        @apply btn bg-forest-600 text-cream hover:bg-forest-800;
+    }
+
+    @utility btn-light {
+        @apply btn bg-cream text-forest-600 hover:bg-white;
+    }
+
+    @utility btn-ghost {
+        @apply btn border-[1.5px] border-current;
+    }
+
+    @utility card {
+        @apply rounded-card border border-sand bg-white transition duration-300 ease-out
+            hover:-translate-y-2 hover:shadow-xl hover:shadow-ink/10;
+    }
+
+    @utility container-content {
+        @apply mx-auto w-full max-w-7xl px-6 sm:px-10 lg:px-16;
+    }
+
+/* ---------- Accessibilité : mouvement réduit ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
