@@ -1,10 +1,10 @@
 import { Mail, Phone } from 'lucide-react';
 
 export type MaireCardProps = {
-    photo: string;
+    photo: string | null;
     name: string;
     role: string;
-    mandate: string;
+    mandate?: string;
     phone?: string;
     email?: string;
 };
@@ -39,11 +39,12 @@ export default function MaireCard({
                 </span>
 
                 <dl className="mt-5 space-y-4 text-sm">
+                {mandate && (
                     <div>
                         <dt className="text-cream/70">Mandat</dt>
                         <dd className="mt-0.5 font-semibold">{mandate}</dd>
                     </div>
-
+                )}
                     {phone && (
                         <div className="flex items-center gap-3">
                             <Phone aria-hidden="true" className="size-4 shrink-0 text-ochre-400" />

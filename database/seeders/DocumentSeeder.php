@@ -136,7 +136,6 @@ class DocumentSeeder extends Seeder
                         'description' => $description,
                         'date_cloture' => $dateCloture ? Carbon::parse($dateCloture)->toDateString() : null,
                         'category_document_id' => $category->id,
-                        'category' => $category->name,
                     ],
                 );
             }

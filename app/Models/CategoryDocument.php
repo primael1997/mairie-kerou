@@ -7,15 +7,10 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class CategoryDocument extends Model
 {
-    protected $table = 'category_documents';
-
-    protected $fillable = [
-        'name',
-        'slug',
-    ];
+    protected $fillable = ['name', 'slug'];
 
     public function documents(): HasMany
     {
-        return $this->hasMany(Document::class, 'category_document_id');
+        return $this->hasMany(Document::class);
     }
 }

@@ -18,21 +18,54 @@ class MunicipaliteSeeder extends Seeder
 
         // Membres fictifs pour tester la mise en page : à remplacer par les vrais élus
         $demo = [
-            [Fonction::Maire, 1, 1],
-            [Fonction::Adjoint, 2, 2],
-            [Fonction::CommissionPermanente, 3, 4],
-            [Fonction::ChefArrondissement, 4, 4],
-            [Fonction::Conseiller, 4, 8],
+            [
+                'fonction' => Fonction::Maire,
+                'niveau' => 1,
+                'postes' => [
+                    'Maire',
+                ],
+            ],
+            [
+                'fonction' => Fonction::Adjoint,
+                'niveau' => 2,
+                'postes' => [
+                    'Premier Adjoint au Maire',
+                    'Deuxième Adjoint au Maire',
+                ],
+            ],
+            [
+                'fonction' => Fonction::ChefArrondissement,
+                'niveau' => 3,
+                'postes' => array_fill(0, 4, "Chef d'arrondissement de Kérou"),
+            ],
+            [
+                'fonction' => Fonction::CommissionPermanente,
+                'niveau' => 4,
+                'postes' => [
+                    'Président de la Commission des Affaires Domaniales et Environnementales',
+                    'Président de la Commission des Affaires Sociales, Culturelles et Sportives',
+                    'Président de la Commission des Affaires Économiques et Financières',
+                    "Président de la Commission des Coopérations, Relations Internationales et de l'Intégration",
+                ],
+            ],
+            [
+                'fonction' => Fonction::Conseiller,
+                'niveau' => 5,
+                'postes' => array_fill(0, 8, 'Conseiller Communal'),
+            ],
         ];
 
-        foreach ($demo as [$fonction, $niveau, $count]) {
-            for ($i = 1; $i <= $count; $i++) {
+        foreach ($demo as $groupe) {
+            foreach ($groupe['postes'] as $index => $poste) {
+                $ordre = $index + 1;
+
                 Membre::create([
                     'nom' => 'NOM',
-                    'prenom' => "Prénom {$i}",
-                    'fonction' => $fonction,
-                    'niveau' => $niveau,
-                    'ordre' => $i,
+                    'prenom' => "Prénom {$ordre}",
+                    'fonction' => $groupe['fonction'],
+                    'poste' => $poste,
+                    'niveau' => $groupe['niveau'],
+                    'ordre' => $ordre,
                 ]);
             }
         }

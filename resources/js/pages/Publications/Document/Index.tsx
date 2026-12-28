@@ -3,7 +3,7 @@ import { motion } from 'motion/react';
 import { useRef } from 'react';
 
 import type { Paginated } from '@/types/pagination';
-import { categoryIcons, DocumentCategoryKey } from '@/lib/DocumentCategory';
+import { documentIcon } from '@/lib/DocumentCategory';
 import DocumentCard, { DocumentItem } from '@/components/DocumentCard';
 import PublicLayout from '@/components/layouts/PublicLayout';
 import Breadcrumb from '@/components/Breadcrumb';
@@ -12,10 +12,14 @@ import SectionTitle from '@/components/SectionTitle';
 import Pagination from '@/components/Pagination';
 
 type CategoryMeta = {
-    key: DocumentCategoryKey;
-    label: string;
+    id: number;
+    name: string;
+    slug: string;
     path: string;
-    parent: { label: string; href: string };
+    parent: {
+        label: string;
+        href: string;
+    };
     eyebrow: string;
     title: string;
     subtitle: string;
@@ -27,7 +31,6 @@ type Props = {
 };
 
 export default function Documents({ category, documents }: Props) {
-    console.log(category);
 
     const listRef = useRef<HTMLDivElement>(null);
 
@@ -88,8 +91,8 @@ export default function Documents({ category, documents }: Props) {
                                         <DocumentCard
                                             key={id}
                                             {...doc}
-                                            label={category.label}
-                                            icon={categoryIcons[category.key]}
+                                            label={category.name}
+                                            icon={documentIcon(category?.slug)}
                                         />
                                     ))}
                                 </motion.div>

@@ -17,7 +17,6 @@ return new class extends Migration
             $table->string('description')->nullable();
             $table->string('path');
             $table->date('date_cloture')->nullable();
-            $table->string('category')->nullable();
             $table->foreignId('category_document_id')->constrained('category_documents')->cascadeOnDelete();
             $table->timestamps();
         });

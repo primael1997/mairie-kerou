@@ -38,6 +38,22 @@ return [
             'report' => false,
         ],
 
+        'front_images' => [
+            'driver' => 'local',
+            'root' => public_path('front/images'),
+            'url' => env('APP_URL') . '/front/images',
+            'visibility' => 'public',
+            'throw' => false,
+        ],
+
+        'front_documents' => [
+            'driver' => 'local',
+            'root' => public_path('front/documents'),
+            'url' => env('APP_URL') . '/front/documents',
+            'visibility' => 'public',
+            'throw' => false,
+        ],
+
         'public' => [
             'driver' => 'local',
             'root' => storage_path('app/public'),

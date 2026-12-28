@@ -14,7 +14,11 @@ export type DocumentItem = {
     published_at: string | null;
     date_cloture: string | null;
     status: DocumentStatus | null;
-    category: string | null;
+    category: {
+        id: number;
+        name: string;
+        slug: string;
+    } | null;
 };
 
 type DocumentCardProps = Omit<DocumentItem, 'id' | 'category'> & {

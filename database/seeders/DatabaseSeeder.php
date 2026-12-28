@@ -32,5 +32,7 @@ class DatabaseSeeder extends Seeder
         $this->call(PartenaireSeeder::class);
         $this->call(ProductSeeder::class);
         $this->call(ProjetSeeder::class);
+        $this->call(CabinetMembreSeeder::class);
+        $this->call(MotDuMaireSeeder::class);
     }
 }

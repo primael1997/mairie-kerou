@@ -20,4 +20,13 @@ enum Fonction: string
             self::Conseiller => 'Conseiller',
         };
     }
+
+    /** Pour le menu déroulant du formulaire. */
+    public static function options(): array
+    {
+        return array_map(
+            fn (self $f) => ['value' => $f->value, 'label' => $f->label()],
+            self::cases(),
+        );
+    }
 }

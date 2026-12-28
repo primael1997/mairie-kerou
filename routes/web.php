@@ -1,6 +1,12 @@
 <?php
 
+use App\Http\Controllers\Admin\ActualityController as AdminActualityController;
 use App\Http\Controllers\Admin\AdminController;
+use App\Http\Controllers\Admin\CategoryActualityController;
+use App\Http\Controllers\Admin\CategoryDocumentController;
+use App\Http\Controllers\Admin\DocumentController as AdminDocumentController;
+use App\Http\Controllers\Admin\ElusController;
+use App\Http\Controllers\Admin\MotDuMaireController;
 use App\Http\Controllers\Front\ActualityController;
 use App\Http\Controllers\Front\ContactController;
 use App\Http\Controllers\Front\DocumentController;
@@ -47,11 +53,25 @@ Route::get('/contact', [ContactController::class, 'show']);
 Route::post('/contact', [ContactController::class, 'store'])->middleware('throttle:messages');
 Route::post('/contact/suivi', [ContactController::class, 'suivi'])->middleware('throttle:suivi');
 
+
+
 Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () {
 
     Route::get('/dashboard', [AdminController::class, 'index'])
         ->middleware('permission:dashboard.view')
         ->name('dashboard');
+
+    Route::resource('/publications/category-actualites', CategoryActualityController::class);
+
+    Route::resource('/publications/category-documents', CategoryDocumentController::class);
+
+    Route::resource('/publications/actualites', AdminActualityController::class);
+
+    Route::resource('/publications/documents', AdminDocumentController::class);
+
+    Route::resource('/mairie/municipalites', ElusController::class);
+
+    Route::resource('/mairie/mot-du-maire', MotDuMaireController::class);
 
 });
 

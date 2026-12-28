@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Front;
 use App\Http\Controllers\Controller;
 use App\Models\AncienMaire;
 use App\Models\CabinetMaire;
+use App\Models\Maire;
 use App\Models\Membre;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -14,9 +15,11 @@ class MairieController extends Controller
     public function maire()
     {
         $membres = CabinetMaire::orderBy('ordre','asc')->get();
+        $maire = Maire::first();
 
         return Inertia::render('Mairie/MotDuMaire',[
-            'members' => $membres
+            'members' => $membres,
+            'maire' => $maire,
         ]);
     }
 

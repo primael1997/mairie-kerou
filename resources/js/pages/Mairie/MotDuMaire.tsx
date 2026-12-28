@@ -11,27 +11,29 @@ import { Head } from '@inertiajs/react';
 
 type Props = {
     members: Member[];
+    maire: Maire;
 };
 
-const maire = {
-    photo: '/images/mairie/maire.jpg',
-    name: '[Prénom et nom du maire]',
-    role: 'Maire de Kérou',
-    mandate: '[Années du mandat]',
-    phone: '+229 00 00 00 00',
-    email: 'maire@exemple.bj',
+type Maire = {
+    nom: string;
+    prenom: string;
+    photo: string | null;
+    phone: string | null;
+    email: string | null;
+    message: string;
 };
 
-const message = {
-    paragraphs: [
-        '[Premier paragraphe : un mot d’accueil aux visiteurs du site et aux habitants de la commune.]',
-        '[Deuxième paragraphe : la vision et les priorités de l’équipe municipale pour Kérou.]',
-        '[Troisième paragraphe : un appel à la participation des citoyens et un message de remerciement.]',
-    ],
-    signature: '[Prénom et nom du maire], Maire de Kérou',
-};
 
-export default function MotDuMaire({ members }: Props) {
+export default function MotDuMaire({ members,maire }: Props) {
+
+    const fullName = `${maire.prenom} ${maire.nom}`;
+
+    // Un paragraphe par bloc séparé par une ligne vide
+    const paragraphs = maire.message
+        .split(/\n\s*\n/)
+        .map((p) => p.trim())
+        .filter(Boolean);
+
     return (
         <>
             <PublicLayout>
@@ -47,18 +49,25 @@ export default function MotDuMaire({ members }: Props) {
                 />
 
                 <Section>
-                    <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.8fr)] lg:gap-10">
-                        {/* Gauche : reste visible pendant la lecture sur grand écran */}
-                        <Reveal className="mx-auto w-full max-w-sm lg:sticky lg:top-28 lg:max-w-none">
-                            <MaireCard {...maire} />
-                        </Reveal>
+                <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.8fr)] lg:gap-10">
+                    <Reveal className="mx-auto w-full max-w-sm lg:sticky lg:top-28 lg:max-w-none">
+                        <MaireCard
+                            photo={maire.photo}
+                            name={fullName}
+                            role="Maire de Kérou"
+                            phone={maire.phone ?? undefined}
+                            email={maire.email ?? undefined}
+                        />
+                    </Reveal>
 
-                        {/* Droite */}
-                        <Reveal delay={0.15}>
-                            <MaireMessage {...message} />
-                        </Reveal>
-                    </div>
-                </Section>
+                    <Reveal delay={0.15}>
+                        <MaireMessage
+                            paragraphs={paragraphs}
+                            signature={`${fullName}, Maire de Kérou`}
+                        />
+                    </Reveal>
+                </div>
+            </Section>
 
                 <CabinetSection members={members} />
 

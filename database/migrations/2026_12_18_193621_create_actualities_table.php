@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('title');
             $table->string('slug')->unique();
-            $table->text('content');
+            $table->longText('content');
             $table->date('date')->nullable();
             $table->string('photo');
             $table->foreignId('actuality_category_id')->constrained()->cascadeOnDelete();

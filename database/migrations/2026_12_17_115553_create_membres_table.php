@@ -17,7 +17,8 @@ return new class extends Migration
             $table->string('prenom');
             $table->string('photo')->nullable();
             $table->string('fonction');
-            $table->unsignedTinyInteger('niveau')->index(); 
+            $table->string('poste')->nullable();
+            $table->unsignedTinyInteger('niveau')->index();
             $table->unsignedSmallInteger('ordre')->default(0);
             $table->timestamps();
         });

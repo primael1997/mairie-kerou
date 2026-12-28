@@ -6,34 +6,33 @@ import { useState } from 'react';
 import DocumentCard, { type DocumentItem } from './DocumentCard';
 import Section from './Section';
 import SectionTitle from './SectionTitle';
+import { documentIcon } from '@/lib/DocumentCategory';
 
 type Props = {
     documents: DocumentItem[];
 };
 
-type Filter = 'all' | string;
-
 export default function DocumentsSection({ documents }: Props) {
+    const [filter, setFilter] = useState<string>('all');
 
-    const [filter, setFilter] = useState<Filter>('all');
+    // Catégories réellement présentes dans les documents
+    const categories = Array.from(
+        new Map(
+            documents
+                .filter((doc) => doc.category !== null)
+                .map((doc) => [
+                    doc.category!.id,
+                    doc.category!,
+                ])
+        ).values()
+    );
 
-    // Récupération dynamique des catégories présentes en BD
-    const categories = [
-    ...new Set(
-        documents
-            .map((doc) => doc.category)
-            .filter(
-                (category): category is string =>
-                    typeof category === 'string' && category.trim() !== ''
-            )
-        ),
-    ];
-
+    // Filtres dynamiques
     const filters = [
         { key: 'all', label: 'Tous' },
         ...categories.map((category) => ({
-            key: category,
-            label: category.replaceAll('_', ' '),
+            key: category.slug,
+            label: category.name,
         })),
     ];
 
@@ -41,7 +40,9 @@ export default function DocumentsSection({ documents }: Props) {
     const visible =
         filter === 'all'
             ? documents
-            : documents.filter((doc) => doc.category === filter);
+            : documents.filter(
+                (doc) => doc.category?.slug === filter
+            );
 
     return (
         <Section className="bg-forest-50">
@@ -51,7 +52,7 @@ export default function DocumentsSection({ documents }: Props) {
                 subtitle="Communiqués, planification, offres d’emploi et marchés publics de la commune."
             />
 
-            {/* Filtres */}
+            {/* Filtres dynamiques */}
             <div
                 role="group"
                 aria-label="Filtrer par catégorie"
@@ -85,8 +86,8 @@ export default function DocumentsSection({ documents }: Props) {
                         <DocumentCard
                             key={id}
                             {...doc}
-                            label={category?.replaceAll('_', ' ') ?? 'Document'}
-                            icon={<FileText />}
+                            label={category?.name ?? 'Document'}
+                            icon={documentIcon(category?.slug)}
                         />
                     ))}
                 </AnimatePresence>

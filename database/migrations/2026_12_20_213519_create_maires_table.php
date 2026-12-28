@@ -13,6 +13,12 @@ return new class extends Migration
     {
         Schema::create('maires', function (Blueprint $table) {
             $table->id();
+            $table->string('nom');
+            $table->string('prenom');
+            $table->string('phone')->nullable();
+            $table->string('email')->nullable();
+            $table->string('photo');
+            $table->longText('message');
             $table->timestamps();
         });
     }
